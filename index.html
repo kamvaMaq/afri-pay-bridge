@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afri-Pay Bridge - Send Money from PayPal to South Africa</title>
+  <meta name="description" content="Transfer your PayPal balance directly to any South African bank account — fast, transparent, built for Africa.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to main content link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- FIX: Added <main id="main-content"> wrapper so the skip link target is valid.
+       Removed duplicate id="main-content" and role="main" from the screen div. -->
+  <main id="main-content">
+
+  <!-- ======================================================= -->
+  <!-- LANDING                                                   -->
+  <!-- ======================================================= -->
+  <!-- FIX: Removed role="main" (now on <main> above) and removed duplicate id="main-content" -->
+  <div id="screen-landing" class="screen active" aria-label="Home page">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-logo" onclick="goTo('screen-landing')" role="button" tabindex="0" aria-label="Go to homepage" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-landing')">
+        <div class="logo-icon" aria-hidden="true">🌉</div>
+        Afri-Pay <em>Bridge</em>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="goTo('screen-login')" aria-label="Sign in to your account">Sign In</button>
+        <button class="nav-btn primary" onclick="goTo('screen-register')" aria-label="Create a new account">Get Started</button>
+      </div>
+    </nav>
+    
+    <div class="rate-ticker" role="status" aria-live="polite">
+      <span class="visually-hidden">Current exchange rate:</span>
+      <em>LIVE:</em> 1 USD = <em>18.42 ZAR</em> <span aria-hidden="true">·</span> PayPal→FNB from <em>2.1%</em> <span aria-hidden="true">·</span> Transfers in <em>&lt;2hrs</em>
+    </div>
+    
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-globe" aria-hidden="true">🌍</div>
+      <div class="hero-content">
+        <div class="hero-tag" role="text">✦ Now Live in South Africa</div>
+        <h1 class="hero-title">Connecting<br><em>Global Earnings</em><br>to Local Hands</h1>
+        <p class="hero-sub">Transfer your PayPal balance directly to any South African bank account — fast, transparent, built for Africa.</p>
+        <div class="hero-btns">
+          <button class="btn btn-gold" onclick="goTo('screen-register')" aria-label="Start sending money now">Start Sending →</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})" aria-label="Learn how it works">How It Works</button>
+        </div>
+        <div class="trust-logos" role="list" aria-label="Trust and compliance badges">
+          <div class="trust-logo" role="listitem">PayPal ✓</div>
+          <div class="trust-logo" role="listitem">Stitch API</div>
+          <div class="trust-logo" role="listitem">PCI DSS L1</div>
+          <div class="trust-logo" role="listitem">SARB</div>
+          <div class="trust-logo" role="listitem">FICA</div>
+        </div>
+        <div class="hero-stats" role="list" aria-label="Platform statistics">
+          <div role="listitem">
+            <div class="stat-num">10k<em>+</em></div>
+            <div class="stat-lbl">Users</div>
+          </div>
+          <div role="listitem">
+            <div class="stat-num">$2M<em>+</em></div>
+            <div class="stat-lbl">Processed</div>
+          </div>
+          <div role="listitem">
+            <div class="stat-num">95<em>%</em></div>
+            <div class="stat-lbl">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section" id="features">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Simple. Transparent. Reliable.</h2>
+      <p class="section-sub">Three steps to move your PayPal funds to any SA bank account.</p>
+      <div class="features-grid" role="list" aria-label="Features">
+        <div class="feature-card" role="listitem">
+          <!-- FIX: Added background color to feature icons so they render correctly -->
+          <div class="feature-icon feature-icon--green" aria-hidden="true">🔗</div>
+          <h3 class="feature-title">1. Link Your Accounts</h3>
+          <p class="feature-desc">Connect your PayPal and verify your South African bank account with just your cellphone number.</p>
+        </div>
+        <div class="feature-card" role="listitem">
+          <div class="feature-icon feature-icon--gold" aria-hidden="true">💱</div>
+          <h3 class="feature-title">2. Enter Your Amount</h3>
+          <p class="feature-desc">See live USD→ZAR rates and all fees upfront. Zero hidden charges. What you see is what arrives.</p>
+        </div>
+        <div class="feature-card" role="listitem">
+          <div class="feature-icon feature-icon--red" aria-hidden="true">⚡</div>
+          <h3 class="feature-title">3. Receive in Hours</h3>
+          <p class="feature-desc">Funds land in your bank account within 2 hours via PayShap or same-day EFT. Track every step.</p>
+        </div>
+        <div class="feature-card" role="listitem">
+          <div class="feature-icon feature-icon--green" aria-hidden="true">🛡️</div>
+          <h3 class="feature-title">Bank-Grade Security</h3>
+          <p class="feature-desc">AES-256 encryption, biometric auth, and PCI DSS Level 1 certification. Always protected.</p>
+        </div>
+        <div class="feature-card" role="listitem">
+          <div class="feature-icon feature-icon--gold" aria-hidden="true">📱</div>
+          <h3 class="feature-title">Mobile-First Design</h3>
+          <p class="feature-desc">Built for South African smartphones with USSD fallback — connectivity issues never stop a transfer.</p>
+        </div>
+        <div class="feature-card" role="listitem">
+          <div class="feature-icon feature-icon--red" aria-hidden="true">🌍</div>
+          <h3 class="feature-title">Expanding to Africa</h3>
+          <p class="feature-desc">Starting in South Africa, expanding to Nigeria, Kenya, Ghana. One platform for Africa's financial freedom.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANKS -->
+    <div class="banks-section">
+      <div class="banks-container">
+        <div class="section-tag banks-tag">Supported Banks</div>
+        <h2 class="section-title banks-title">Every Major SA Bank</h2>
+        <p class="section-sub banks-sub">Integrated with all 8 major South African banks via Stitch API and direct partnerships.</p>
+        <div class="banks-grid" role="group" aria-label="Supported banks">
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Standard Bank')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Standard Bank')" aria-label="Learn about Standard Bank">🏛 Standard Bank</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('FNB')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('FNB')" aria-label="Learn about FNB">🏦 FNB</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Absa')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Absa')" aria-label="Learn about Absa">💼 Absa</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Nedbank')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Nedbank')" aria-label="Learn about Nedbank">🟢 Nedbank</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Capitec')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Capitec')" aria-label="Learn about Capitec">💚 Capitec</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Investec')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Investec')" aria-label="Learn about Investec">💎 Investec</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('Discovery')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('Discovery')" aria-label="Learn about Discovery Bank">🔵 Discovery</div>
+          <div class="bank-pill" role="button" tabindex="0" onclick="showBankInfo('TymeBank')" onkeydown="if(event.key==='Enter'||event.key===' ')showBankInfo('TymeBank')" aria-label="Learn about TymeBank">🟡 TymeBank</div>
+        </div>
+        <p class="banks-tip">💡 Tap any bank to learn more</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2 class="cta-title">Ready to bridge your earnings?</h2>
+      <p class="cta-sub">Join thousands of South Africans already using Afri-Pay Bridge.</p>
+      <button class="btn btn-secondary cta-button" onclick="goTo('screen-register')" aria-label="Create a free account">Create Free Account →</button>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- REGISTER                                                  -->
+  <!-- ======================================================= -->
+  <div id="screen-register" class="screen" aria-label="Create account page" aria-hidden="true">
+    <div class="auth-header">
+      <button class="back-btn" onclick="goTo('screen-landing')" aria-label="Go back to home page">← Back</button>
+      <!-- FIX: Changed .steps to .progress-steps to match CSS selector -->
+      <div class="progress-steps" role="group" aria-label="Registration progress">
+        <div class="step-dot done" aria-label="Step 1 completed">✓</div>
+        <div class="step-line" aria-hidden="true"></div>
+        <div class="step-dot active" aria-label="Current step: 2" aria-current="step">2</div>
+        <div class="step-line" aria-hidden="true"></div>
+        <div class="step-dot todo" aria-label="Step 3 pending">3</div>
+      </div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-sub">Enter your details to get started</p>
+    </div>
+    
+    <div class="auth-body">
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name <span class="required-indicator" aria-hidden="true">*</span></label>
+        <!-- FIX: Added autocomplete attribute -->
+        <input class="form-input" type="text" id="reg-name" placeholder="e.g. Thabo Nkosi" aria-required="true" required autocomplete="name">
+        <div class="error-message" id="reg-name-error" role="alert" aria-live="polite"></div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="reg-phone">Cellphone Number <span class="required-indicator" aria-hidden="true">*</span></label>
+        <div class="phone-row">
+          <div class="country-code" role="text" aria-label="Country code South Africa">🇿🇦 +27</div>
+          <!-- FIX: Added autocomplete and inputmode attributes -->
+          <input class="form-input" type="tel" id="reg-phone" placeholder="82 123 4567" aria-required="true" required aria-describedby="phone-hint" autocomplete="tel" inputmode="numeric">
+        </div>
+        <span class="form-hint" id="phone-hint">We'll send a 6-digit OTP via SMS</span>
+        <div class="error-message" id="reg-phone-error" role="alert" aria-live="polite"></div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email (Optional)</label>
+        <!-- FIX: Added autocomplete attribute -->
+        <input class="form-input" type="email" id="reg-email" placeholder="thabo@email.com" autocomplete="email">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="reg-id">South African ID Number</label>
+        <!-- FIX: Added inputmode for mobile numeric keyboard -->
+        <input class="form-input" type="text" id="reg-id" placeholder="9001015009087" maxlength="13" aria-describedby="id-hint" inputmode="numeric">
+        <span class="form-hint" id="id-hint">Required for FICA compliance · encrypted AES-256</span>
+      </div>
+      
+      <div class="security-note" role="note">
+        <span aria-hidden="true">🔒</span>
+        <span>Your ID is encrypted and never shared with third parties.</span>
+      </div>
+      
+      <button class="btn btn-primary" onclick="handleRegister()" aria-label="Send verification code">Send Verification Code →</button>
+      
+      <div class="divider" role="separator">or</div>
+      
+      <p class="auth-switch">Already have an account? <a href="#" onclick="goTo('screen-login');return false;" aria-label="Sign in instead">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- OTP                                                       -->
+  <!-- ======================================================= -->
+  <div id="screen-otp" class="screen" aria-label="Verify phone number page" aria-hidden="true">
+    <div class="auth-header">
+      <button class="back-btn" onclick="goTo('screen-register')" aria-label="Go back to registration">← Back</button>
+      <h1 class="auth-title">Verify Number</h1>
+      <p class="auth-sub" id="otp-subtitle">Enter the 6-digit code sent to your number</p>
+    </div>
+    
+    <div class="auth-body otp-body">
+      <div class="otp-icon" aria-hidden="true">📱</div>
+      
+      <!-- Email delivery indicator -->
+      <div id="otp-email-indicator" class="otp-email-indicator otp-email-hidden" aria-live="polite">
+        <span>📧</span>
+        <span id="otp-email-text">Also sent to your email</span>
+      </div>
+      
+      <!-- FIX: Added onkeydown handlers for backspace navigation between OTP digits -->
+      <div class="otp-group" role="group" aria-label="One-time password entry" aria-describedby="otp-description">
+        <div class="visually-hidden" id="otp-description">Enter the 6-digit verification code sent to your phone. Use Backspace to go to the previous field.</div>
+        
+        <label for="otp1" class="visually-hidden">Digit 1</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp1" oninput="otpNext(this,'otp2')" onkeydown="otpKeydown(event,null,'otp2')" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">
+        
+        <label for="otp2" class="visually-hidden">Digit 2</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp2" oninput="otpNext(this,'otp3')" onkeydown="otpKeydown(event,'otp1','otp3')" inputmode="numeric" pattern="[0-9]*">
+        
+        <label for="otp3" class="visually-hidden">Digit 3</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp3" oninput="otpNext(this,'otp4')" onkeydown="otpKeydown(event,'otp2','otp4')" inputmode="numeric" pattern="[0-9]*">
+        
+        <label for="otp4" class="visually-hidden">Digit 4</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp4" oninput="otpNext(this,'otp5')" onkeydown="otpKeydown(event,'otp3','otp5')" inputmode="numeric" pattern="[0-9]*">
+        
+        <label for="otp5" class="visually-hidden">Digit 5</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp5" oninput="otpNext(this,'otp6')" onkeydown="otpKeydown(event,'otp4','otp6')" inputmode="numeric" pattern="[0-9]*">
+        
+        <label for="otp6" class="visually-hidden">Digit 6</label>
+        <input class="otp-input" type="text" maxlength="1" id="otp6" oninput="otpFill(this)" onkeydown="otpKeydown(event,'otp5',null)" inputmode="numeric" pattern="[0-9]*">
+      </div>
+      
+      <p class="otp-timer">Code expires in <span id="otp-timer" aria-live="polite">4:59</span></p>
+      
+      <div class="demo-hint" role="note">
+        💡 Demo: Use code <strong>123456</strong>
+      </div>
+      
+      <button class="btn btn-primary" onclick="verifyOTP()" aria-label="Verify and continue">Verify &amp; Continue →</button>
+      
+      <!-- FIX: Changed onclick to call resendOTP() function defined in script.js -->
+      <p class="resend-link">Didn't receive it? <a href="#" onclick="resendOTP();return false;" aria-label="Resend verification code">Resend SMS</a></p>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- LOGIN                                                     -->
+  <!-- ======================================================= -->
+  <div id="screen-login" class="screen" aria-label="Login page" aria-hidden="true">
+    <div class="auth-header">
+      <button class="back-btn" onclick="goTo('screen-landing')" aria-label="Go back to home page">← Back</button>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-sub">Sign in to your account</p>
+    </div>
+    
+    <div class="auth-body">
+      <div class="login-icon" aria-hidden="true">🌉</div>
+      
+      <div class="form-group">
+        <label class="form-label" for="login-phone">Cellphone Number <span class="required-indicator" aria-hidden="true">*</span></label>
+        <div class="phone-row">
+          <div class="country-code" role="text" aria-label="Country code South Africa">🇿🇦 +27</div>
+          <!-- FIX: Added autocomplete and inputmode -->
+          <input class="form-input" type="tel" id="login-phone" placeholder="82 123 4567" aria-required="true" required autocomplete="tel" inputmode="numeric">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="login-pin">PIN <span class="required-indicator" aria-hidden="true">*</span></label>
+        <!-- FIX: Added autocomplete="current-password" for password managers -->
+        <input class="form-input" type="password" id="login-pin" placeholder="••••••" maxlength="6" aria-required="true" required autocomplete="current-password" inputmode="numeric">
+      </div>
+      
+      <button class="btn btn-primary" onclick="handleLogin()" aria-label="Sign in">Sign In →</button>
+      
+      <div class="biometric-options" role="group" aria-label="Biometric login options">
+        <button class="btn btn-outline btn-sm" onclick="handleBiometricLogin('face')" aria-label="Login with Face ID">👆 Face ID</button>
+        <button class="btn btn-outline btn-sm" onclick="handleBiometricLogin('fingerprint')" aria-label="Login with Fingerprint">☝️ Fingerprint</button>
+      </div>
+      
+      <p class="auth-switch">No account? <a href="#" onclick="goTo('screen-register');return false;" aria-label="Create a new account">Create one</a></p>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- DASHBOARD                                                 -->
+  <!-- ======================================================= -->
+  <div id="screen-dashboard" class="screen" aria-label="Dashboard" aria-hidden="true">
+    <div class="dash-header">
+      <div class="dash-header-top">
+        <div>
+          <div class="dash-greeting">Good morning,</div>
+          <div class="dash-name">Thabo 👋</div>
+        </div>
+        <div class="dash-actions">
+          <button onclick="showNotif('No new notifications','info')" class="notification-btn" aria-label="View notifications">🔔</button>
+          <button onclick="goTo('screen-profile')" class="profile-btn" aria-label="Go to profile">T</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-content">
+      <div class="rate-ticker dashboard-ticker" role="status" aria-live="polite">
+        <span class="visually-hidden">Current exchange rate:</span>
+        <em>LIVE RATE:</em> 1 USD = <em>18.42 ZAR</em> — updated 2 min ago
+      </div>
+      
+      <!-- FIX: aria-label uses words instead of symbols for screen readers -->
+      <div class="balance-card">
+        <div class="balance-lbl">PayPal Balance</div>
+        <div class="balance-amount" aria-label="1,284 dollars and 50 cents"><sup>$</sup>1,284.50</div>
+        <div class="balance-rate">≈ <strong>R23,669.67</strong> ZAR at current rate</div>
+        <div class="balance-actions">
+          <button class="btn btn-gold btn-sm" onclick="goTo('screen-send')" aria-label="Send money">⬆ Send Money</button>
+          <button class="btn btn-sm balance-refresh" onclick="refreshBalance()" aria-label="Refresh balance">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="quick-actions" role="list" aria-label="Quick actions">
+        <div class="qa-item" onclick="goTo('screen-send')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-send')" aria-label="Send money">
+          <div class="qa-icon" aria-hidden="true">📤</div>
+          <div class="qa-lbl">Send</div>
+        </div>
+        <div class="qa-item" onclick="showNotif('Request money — coming soon!','info')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showNotif('Request money — coming soon!','info')" aria-label="Request money (coming soon)">
+          <div class="qa-icon" aria-hidden="true">📥</div>
+          <div class="qa-lbl">Request</div>
+        </div>
+        <div class="qa-item" onclick="goTo('screen-transactions')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-transactions')" aria-label="View transaction history">
+          <div class="qa-icon" aria-hidden="true">📊</div>
+          <div class="qa-lbl">History</div>
+        </div>
+        <div class="qa-item" onclick="goTo('screen-profile')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-profile')" aria-label="Go to settings">
+          <div class="qa-icon" aria-hidden="true">⚙️</div>
+          <div class="qa-lbl">Settings</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <h2 class="sec-title">Linked Accounts</h2>
+        <button class="sec-link" onclick="showModal('modal-add-account')" aria-label="Add new account">+ Add</button>
+      </div>
+      
+      <div class="linked-row" role="list" aria-label="Your linked accounts">
+        <div class="linked-card active" role="listitem" tabindex="0" aria-label="PayPal account, thabo at gmail.com, balance 1,284 dollars and 50 cents">
+          <div class="linked-icon" aria-hidden="true">💙</div>
+          <div class="linked-name">PayPal</div>
+          <div class="linked-detail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="186c70797a77587f75797174367b7775">[email&#160;protected]</a></div>
+          <div class="linked-bal">$1,284.50</div>
+        </div>
+        <div class="linked-card" onclick="selectDestination('FNB')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')selectDestination('FNB')" aria-label="FNB bank account, ending in 7823">
+          <div class="linked-icon" aria-hidden="true">🏦</div>
+          <div class="linked-name">FNB</div>
+          <div class="linked-detail">••••7823</div>
+          <div class="linked-bal" aria-label="Primary account">Primary</div>
+        </div>
+        <div class="linked-card" onclick="selectDestination('Capitec')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')selectDestination('Capitec')" aria-label="Capitec bank account, ending in 2291">
+          <div class="linked-icon" aria-hidden="true">💚</div>
+          <div class="linked-name">Capitec</div>
+          <div class="linked-detail">••••2291</div>
+          <div class="linked-bal" aria-label="Secondary account">Secondary</div>
+        </div>
+        <div class="linked-card add-bank-card" onclick="showModal('modal-add-account')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-add-account')" aria-label="Add new bank account">
+          <div class="add-icon" aria-hidden="true">+</div>
+          <div class="add-text">Add Bank</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <h2 class="sec-title">Recent Transfers</h2>
+        <button class="sec-link" onclick="goTo('screen-transactions')" aria-label="View all transactions">See all</button>
+      </div>
+      
+      <div class="tx-list" role="list" aria-label="Recent transactions">
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="FNB transfer of 250 dollars, completed today">
+          <div class="tx-icon success-bg" aria-hidden="true">✓</div>
+          <div class="tx-info">
+            <div class="tx-name">FNB Transfer</div>
+            <div class="tx-date">Today, 09:14 AM · Completed</div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount debit">-$250.00</div>
+            <div class="tx-zar">R4,531</div>
+          </div>
+        </div>
+        
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="Capitec transfer of 500 dollars, processing">
+          <div class="tx-icon warning-bg" aria-hidden="true">⏳</div>
+          <div class="tx-info">
+            <div class="tx-name">Capitec Transfer</div>
+            <div class="tx-date">Yesterday · Processing</div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount processing">-$500.00</div>
+            <div class="tx-zar">R9,210</div>
+          </div>
+        </div>
+        
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="Standard Bank transfer of 125 dollars, completed">
+          <div class="tx-icon success-bg" aria-hidden="true">✓</div>
+          <div class="tx-info">
+            <div class="tx-name">Standard Bank</div>
+            <div class="tx-date">12 Feb · Completed</div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount debit">-$125.00</div>
+            <div class="tx-zar">R2,302</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kyc-upgrade-card" onclick="goTo('screen-kyc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-kyc')" aria-label="Upgrade to full KYC">
+        <div class="kyc-icon" aria-hidden="true">🆙</div>
+        <div class="kyc-content">
+          <div class="kyc-title">Upgrade to Full KYC</div>
+          <div class="kyc-sub">Increase limit to $5,000/month</div>
+        </div>
+        <div class="kyc-arrow" aria-hidden="true">→</div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="bnav-item active" onclick="goTo('screen-dashboard')" aria-label="Home" aria-current="page">🏠<span>Home</span></button>
+      <button class="bnav-item" onclick="goTo('screen-send')" aria-label="Send money">📤<span>Send</span></button>
+      <button class="bnav-item" onclick="goTo('screen-transactions')" aria-label="Transaction history">📋<span>History</span></button>
+      <button class="bnav-item" onclick="goTo('screen-profile')" aria-label="Profile">👤<span>Profile</span></button>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- SEND MONEY                                                -->
+  <!-- ======================================================= -->
+  <div id="screen-send" class="screen" aria-label="Send money page" aria-hidden="true">
+    <div class="send-header">
+      <div class="send-header-top">
+        <button onclick="goTo('screen-dashboard')" class="back-circle-btn" aria-label="Go back to dashboard">←</button>
+        <h1 class="send-title">Send Money</h1>
+      </div>
+      <!-- FIX: Changed .steps to .send-steps (matches CSS) -->
+      <div class="send-steps" role="group" aria-label="Transfer progress">
+        <div class="step-dot active" id="sd1" aria-label="Step 1: Amount" aria-current="step">1</div>
+        <div class="step-line" id="sl1" aria-hidden="true"></div>
+        <div class="step-dot todo" id="sd2" aria-label="Step 2: Bank selection">2</div>
+        <div class="step-line" id="sl2" aria-hidden="true"></div>
+        <div class="step-dot todo" id="sd3" aria-label="Step 3: Review">3</div>
+      </div>
+    </div>
+
+    <!-- Step 1: Amount -->
+    <div id="ss1" class="scroll-content step-content">
+      <div class="amount-section">
+        <button class="currency-sel" onclick="showNotif('Multi-currency coming soon!','info')" aria-label="Select currency. Currently USD to ZAR">🇺🇸 USD → 🇿🇦 ZAR ▾</button>
+        <div class="big-amount">
+          <span class="big-sym" aria-hidden="true">$</span>
+          <label for="send-amount" class="visually-hidden">Amount in USD</label>
+          <input class="big-inp" type="number" id="send-amount" value="250" oninput="updateConv()" min="1" max="10000" step="0.01" aria-label="Enter amount in US dollars" inputmode="decimal">
+        </div>
+        <!-- FIX: Added aria-live so screen readers announce conversion updates -->
+        <div class="conv-row" aria-live="polite" aria-atomic="true">Send <strong>$<span id="cv-usd">250.00</span></strong> → receive <strong>R<span id="cv-zar">4,605.00</span></strong></div>
+        <div class="rate-info">Rate: 1 USD = 18.42 ZAR</div>
+      </div>
+      
+      <div class="fee-box">
+        <h3 class="fee-title">Fee Breakdown</h3>
+        <div class="fee-row"><span>Transfer amount</span><span>$<span id="f-amt">250.00</span></span></div>
+        <div class="fee-row"><span>Afri-Pay fee (1.5%)</span><span class="fee-negative">−$<span id="f-fee">3.75</span></span></div>
+        <div class="fee-row"><span>PayPal withdrawal</span><span class="fee-negative">−$0.25</span></div>
+        <div class="fee-row total"><span>ZAR received</span><span class="fee-positive">R<span id="f-zar">4,531.38</span></span></div>
+      </div>
+      
+      <div class="step-action">
+        <button class="btn btn-primary" onclick="sendStep(2)" aria-label="Continue to bank selection">Continue to Bank Selection →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Bank Selection -->
+    <!-- FIX: Added role="radiogroup" wrapper for proper ARIA semantics on bank option radios -->
+    <div id="ss2" class="scroll-content step-content step-hidden">
+      <div class="bank-opts">
+        <h2 class="bank-opts-title">Select Destination Bank</h2>
+        
+        <div role="radiogroup" aria-label="Select destination bank account">
+          <div class="bank-opt selected" onclick="pickBank(this,'FNB','••••7823')" role="radio" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')pickBank(this,'FNB','••••7823')" aria-label="First National Bank, account ending in 7823">
+            <div class="bank-opt-icon" aria-hidden="true">🏦</div>
+            <div class="bank-opt-info">
+              <div class="bank-opt-name">First National Bank (FNB)</div>
+              <div class="bank-opt-detail">Cheque Account ••••7823</div>
+            </div>
+            <div class="bank-opt-check" aria-hidden="true">✓</div>
+          </div>
+          
+          <div class="bank-opt" onclick="pickBank(this,'Capitec','••••2291')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')pickBank(this,'Capitec','••••2291')" aria-label="Capitec Bank, account ending in 2291">
+            <div class="bank-opt-icon" aria-hidden="true">💚</div>
+            <div class="bank-opt-info">
+              <div class="bank-opt-name">Capitec Bank</div>
+              <div class="bank-opt-detail">Savings Account ••••2291</div>
+            </div>
+            <div class="bank-opt-check" aria-hidden="true">✓</div>
+          </div>
+        </div>
+        
+        <!-- FIX: role="button" is correct here (not radio) since this opens a modal -->
+        <div class="bank-opt" onclick="showModal('modal-add-account')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-add-account')" aria-label="Add new bank account">
+          <div class="bank-opt-icon" aria-hidden="true">➕</div>
+          <div class="bank-opt-info">
+            <div class="bank-opt-name">Add New Bank Account</div>
+            <div class="bank-opt-detail">Link another SA bank</div>
+          </div>
+        </div>
+        
+        <div class="verification-note" role="note">
+          ✓ Account verified via Stitch API · Estimated arrival: 1–2 hours
+        </div>
+      </div>
+      
+      <div class="step-actions">
+        <button class="btn btn-primary" onclick="sendStep(3)" aria-label="Review and confirm">Review &amp; Confirm →</button>
+        <button class="btn btn-outline" onclick="sendStep(1)" aria-label="Go back to amount">← Back</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Review -->
+    <div id="ss3" class="scroll-content step-content step-hidden">
+      <div class="review-section">
+        <h2 class="review-title">Review Transfer</h2>
+        
+        <div class="card review-card">
+          <div class="review-summary">
+            <div class="review-label">You're sending</div>
+            <div class="review-amount" aria-label="250 US dollars">$<span id="rev-amt">250.00</span></div>
+            <div class="review-destination">via PayPal → <span id="rev-bank">FNB ••••7823</span></div>
+          </div>
+          
+          <div class="review-details">
+            <div class="review-row">
+              <span class="review-row-label">Exchange Rate</span>
+              <span class="review-row-value">1 USD = 18.42 ZAR</span>
+            </div>
+            <div class="review-row">
+              <span class="review-row-label">Total Fees</span>
+              <span class="review-row-value fee-negative">-$4.00</span>
+            </div>
+            <div class="review-row total">
+              <span class="review-row-label">Recipient Gets</span>
+              <span class="review-row-value fee-positive">R<span id="rev-zar">4,531.38</span></span>
+            </div>
+            <div class="review-row">
+              <span class="review-row-label">Est. Arrival</span>
+              <span class="review-row-value">1–2 hours</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="terms-note" role="note">
+          By confirming, you agree to Afri-Pay Bridge's Terms of Service. Exchange rates are locked for 15 minutes.
+        </div>
+        
+        <button class="btn btn-gold" onclick="showModal('modal-pin')" aria-label="Confirm transfer with PIN">Confirm with PIN 🔐</button>
+        <button class="btn btn-outline review-back" onclick="sendStep(2)" aria-label="Go back to bank selection">← Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- PROCESSING                                                -->
+  <!-- ======================================================= -->
+  <div id="screen-processing" class="screen" aria-label="Processing transfer" aria-hidden="true">
+    <div class="proc-screen">
+      <div class="proc-ring" role="status" aria-label="Processing your transfer"></div>
+      <h1 class="proc-title">Processing Transfer</h1>
+      <p class="proc-sub">Moving your funds securely. Usually less than 2 hours.</p>
+      <!-- FIX: Added aria-live so step changes are announced to screen readers -->
+      <div class="proc-steps" role="list" aria-label="Transfer progress" aria-live="polite">
+        <div class="proc-step" role="listitem">
+          <div class="proc-dot done" id="pd1" aria-label="Completed">✓</div>
+          <span class="proc-lbl">Transfer initiated</span>
+        </div>
+        <div class="proc-step" role="listitem">
+          <div class="proc-dot active" id="pd2" aria-label="In progress" aria-current="step"></div>
+          <span class="proc-lbl">PayPal funds held</span>
+        </div>
+        <div class="proc-step" role="listitem">
+          <div class="proc-dot todo" id="pd3" aria-label="Pending"></div>
+          <span class="proc-lbl">Sending to bank</span>
+        </div>
+        <div class="proc-step" role="listitem">
+          <div class="proc-dot todo" id="pd4" aria-label="Pending"></div>
+          <span class="proc-lbl">Funds received</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- SUCCESS                                                   -->
+  <!-- ======================================================= -->
+  <div id="screen-success" class="screen" aria-label="Transfer successful" aria-hidden="true">
+    <div class="success-screen">
+      <div class="success-check" aria-hidden="true">✅</div>
+      <h1 class="success-title">Transfer Successful!</h1>
+      <p class="success-sub">Your money is on its way. SMS confirmation coming shortly.</p>
+      
+      <div class="success-details" role="region" aria-label="Transfer details">
+        <div class="success-detail-row">
+          <span class="success-detail-label">Amount Sent</span>
+          <span class="success-detail-value">$250.00</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="success-detail-label">Recipient Receives</span>
+          <span class="success-detail-value highlight">R4,531.38</span>
+        </div>
+        <div class="success-detail-row divider-top">
+          <span class="success-detail-label">Reference</span>
+          <span class="success-detail-value ref">APB-2402-8F3C</span>
+        </div>
+      </div>
+      
+      <div class="success-actions">
+        <button class="btn btn-secondary" onclick="goTo('screen-dashboard')" aria-label="Back to dashboard">Back to Dashboard</button>
+        <button class="btn btn-ghost" onclick="downloadReceipt()" aria-label="Download receipt">📥 Download Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- TRANSACTIONS                                              -->
+  <!-- ======================================================= -->
+  <div id="screen-transactions" class="screen" aria-label="Transaction history" aria-hidden="true">
+    <div class="tx-header">
+      <div class="tx-header-top">
+        <button onclick="goTo('screen-dashboard')" class="back-circle-btn" aria-label="Go back to dashboard">←</button>
+        <h1 class="tx-title">Transaction History</h1>
+      </div>
+      
+      <div class="tx-summary" role="group" aria-label="Transaction summary">
+        <div class="tx-stat">
+          <!-- FIX: Renamed .highlight to .tx-highlight to avoid collision with .detail-row.highlight -->
+          <div class="tx-stat-num tx-highlight">$2,140</div>
+          <div class="tx-stat-lbl">This Month</div>
+        </div>
+        <div class="tx-stat">
+          <div class="tx-stat-num">12</div>
+          <div class="tx-stat-lbl">Transfers</div>
+        </div>
+        <div class="tx-stat">
+          <!-- FIX: Added tx- prefix to avoid class name collision -->
+          <div class="tx-stat-num tx-success">100%</div>
+          <div class="tx-stat-lbl">Success</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FIX: aria-controls must point to an element that actually exists; "tx-list" exists below -->
+    <div class="filter-tabs" role="tablist" aria-label="Filter transactions">
+      <button class="filter-tab active" onclick="filterTab(this)" role="tab" aria-selected="true" aria-controls="tx-list">All</button>
+      <button class="filter-tab" onclick="filterTab(this)" role="tab" aria-selected="false" aria-controls="tx-list">Completed</button>
+      <button class="filter-tab" onclick="filterTab(this)" role="tab" aria-selected="false" aria-controls="tx-list">Processing</button>
+      <button class="filter-tab" onclick="filterTab(this)" role="tab" aria-selected="false" aria-controls="tx-list">Failed</button>
+    </div>
+    
+    <div class="scroll-content">
+      <div class="tx-group-label">February 2025</div>
+      <div class="tx-list" id="tx-list" role="list" aria-label="Transactions">
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="FNB transfer of 250 dollars, completed">
+          <div class="tx-icon success-bg" aria-hidden="true">✓</div>
+          <div class="tx-info">
+            <div class="tx-name">FNB Transfer</div>
+            <div class="tx-date">24 Feb · 09:14 AM</div>
+            <div class="tx-badge">
+              <span class="badge badge-success">Completed</span>
+            </div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount debit">-$250.00</div>
+            <div class="tx-zar">R4,531</div>
+          </div>
+        </div>
+        
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="Capitec transfer of 500 dollars, processing">
+          <div class="tx-icon warning-bg" aria-hidden="true">⏳</div>
+          <div class="tx-info">
+            <div class="tx-name">Capitec Transfer</div>
+            <div class="tx-date">23 Feb · 15:32 PM</div>
+            <div class="tx-badge">
+              <span class="badge badge-warning">Processing</span>
+            </div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount processing">-$500.00</div>
+            <div class="tx-zar">R9,210 pending</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tx-group-label">January 2025</div>
+      <div class="tx-list">
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="Nedbank transfer of 465 dollars, completed">
+          <div class="tx-icon success-bg" aria-hidden="true">✓</div>
+          <div class="tx-info">
+            <div class="tx-name">Nedbank Transfer</div>
+            <div class="tx-date">28 Jan · 10:05 AM</div>
+            <div class="tx-badge">
+              <span class="badge badge-success">Completed</span>
+            </div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount debit">-$465.00</div>
+            <div class="tx-zar">R8,565</div>
+          </div>
+        </div>
+        
+        <div class="tx-item" onclick="showModal('modal-tx-detail')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-tx-detail')" aria-label="Absa transfer of 200 dollars, failed and refunded">
+          <div class="tx-icon error-bg" aria-hidden="true">✗</div>
+          <div class="tx-info">
+            <div class="tx-name">Absa Transfer</div>
+            <div class="tx-date">15 Jan · 16:48 PM</div>
+            <div class="tx-badge">
+              <span class="badge badge-error">Failed</span>
+            </div>
+          </div>
+          <div class="tx-amount-container">
+            <div class="tx-amount">-$200.00</div>
+            <div class="tx-zar error">Refunded</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="bnav-item" onclick="goTo('screen-dashboard')" aria-label="Home">🏠<span>Home</span></button>
+      <button class="bnav-item" onclick="goTo('screen-send')" aria-label="Send money">📤<span>Send</span></button>
+      <button class="bnav-item active" onclick="goTo('screen-transactions')" aria-label="Transaction history" aria-current="page">📋<span>History</span></button>
+      <button class="bnav-item" onclick="goTo('screen-profile')" aria-label="Profile">👤<span>Profile</span></button>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- PROFILE                                                   -->
+  <!-- ======================================================= -->
+  <div id="screen-profile" class="screen" aria-label="Profile page" aria-hidden="true">
+    <div class="profile-header">
+      <div class="profile-avatar" aria-label="Profile picture: T">T</div>
+      <h1 class="profile-name">Thabo Nkosi</h1>
+      <div class="profile-phone">+27 82 123 4567</div>
+      <div class="kyc-badge" role="status">⭐ KYC Level 1 · Verified</div>
+    </div>
+    
+    <div class="scroll-content">
+      <div class="profile-menu" role="list" aria-label="Profile menu">
+        <div class="menu-item" onclick="goTo('screen-kyc')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')goTo('screen-kyc')" aria-label="Upgrade KYC level">
+          <div class="menu-icon gold-bg" aria-hidden="true">🆙</div>
+          <div class="menu-content">
+            <div class="menu-lbl">Upgrade KYC Level</div>
+            <div class="menu-sub">Increase limit to $5,000/month</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+        
+        <div class="menu-item" onclick="showModal('modal-add-account')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-add-account')" aria-label="Manage linked bank accounts">
+          <div class="menu-icon green-bg" aria-hidden="true">🏦</div>
+          <div class="menu-content">
+            <div class="menu-lbl">Linked Bank Accounts</div>
+            <div class="menu-sub">2 accounts linked</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+        
+        <div class="menu-item" onclick="showNotif('PayPal connected ✓','success')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showNotif('PayPal connected ✓','success')" aria-label="PayPal connection status">
+          <div class="menu-icon blue-bg" aria-hidden="true">💙</div>
+          <div class="menu-content">
+            <div class="menu-lbl">PayPal Connection</div>
+            <div class="menu-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e6a767f7c715e79737f7772307d7173">[email&#160;protected]</a> · Connected</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+
+        <!-- FIX: Added role="separator" for section labels -->
+        <div class="menu-section-lbl" role="separator">Security</div>
+        
+        <div class="menu-item" onclick="showNotif('PIN change initiated — check SMS','success')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showNotif('PIN change initiated — check SMS','success')" aria-label="Change PIN">
+          <div class="menu-icon red-bg" aria-hidden="true">🔒</div>
+          <div class="menu-content">
+            <div class="menu-lbl">Change PIN</div>
+            <div class="menu-sub">Last changed 30 days ago</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+        
+        <div class="menu-item" role="listitem">
+          <div class="menu-icon gray-bg" aria-hidden="true">👆</div>
+          <div class="menu-content">
+            <div class="menu-lbl">Biometric Login</div>
+            <div class="menu-sub">Face ID &amp; Fingerprint</div>
+          </div>
+          <label class="toggle" aria-label="Toggle biometric login">
+            <span class="visually-hidden">Enable biometric login</span>
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="menu-item" role="listitem">
+          <div class="menu-icon gray-bg" aria-hidden="true">🔔</div>
+          <div class="menu-content">
+            <div class="menu-lbl">SMS Notifications</div>
+            <div class="menu-sub">Transaction alerts</div>
+          </div>
+          <label class="toggle" aria-label="Toggle SMS notifications">
+            <span class="visually-hidden">Enable SMS notifications</span>
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="menu-section-lbl" role="separator">Support</div>
+        
+        <div class="menu-item" onclick="openChat()" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openChat()" aria-label="Open live chat support">
+          <div class="menu-icon green-bg" aria-hidden="true">💬</div>
+          <div class="menu-content">
+            <div class="menu-lbl">Live Support</div>
+            <div class="menu-sub">Avg response: 3 minutes</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+        
+        <div class="menu-item" onclick="showModal('modal-faq')" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')showModal('modal-faq')" aria-label="Open FAQ and help center">
+          <div class="menu-icon gray-bg" aria-hidden="true">❓</div>
+          <div class="menu-content">
+            <div class="menu-lbl">FAQ &amp; Help Center</div>
+            <div class="menu-sub">Common questions</div>
+          </div>
+          <div class="menu-arrow" aria-hidden="true">›</div>
+        </div>
+        
+        <div class="menu-item logout" onclick="handleLogout()" role="listitem" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')handleLogout()" aria-label="Sign out of your account">
+          <div class="menu-icon red-bg" aria-hidden="true">🚪</div>
+          <div class="menu-content">
+            <div class="menu-lbl logout-lbl">Sign Out</div>
+            <div class="menu-sub">Log out of this device</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="app-footer">
+        Afri-Pay Bridge v1.0.0 · © 2025<br>
+        <span class="footer-small">SARB Licensed · FICA Compliant · PCI DSS Level 1</span>
+      </div>
+    </div>
+    
+    <div class="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="bnav-item" onclick="goTo('screen-dashboard')" aria-label="Home">🏠<span>Home</span></button>
+      <button class="bnav-item" onclick="goTo('screen-send')" aria-label="Send money">📤<span>Send</span></button>
+      <button class="bnav-item" onclick="goTo('screen-transactions')" aria-label="Transaction history">📋<span>History</span></button>
+      <button class="bnav-item active" onclick="goTo('screen-profile')" aria-label="Profile" aria-current="page">👤<span>Profile</span></button>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- KYC                                                       -->
+  <!-- ======================================================= -->
+  <div id="screen-kyc" class="screen" aria-label="KYC verification page" aria-hidden="true">
+    <div class="kyc-header">
+      <button class="back-btn" onclick="goTo('screen-profile')" aria-label="Go back to profile">← Back</button>
+      <h1 class="auth-title">Upgrade Verification</h1>
+      <p class="auth-sub">Unlock higher transfer limits</p>
+    </div>
+    
+    <div class="scroll-content kyc-content">
+      <div class="limit-card">
+        <h2 class="limit-title">Your Current Limits</h2>
+        <div class="limit-row">
+          <div class="limit-labels">
+            <span>Monthly Transfer</span>
+            <span>$1,000 / $1,000</span>
+          </div>
+          <!-- FIX: aria-valuenow must be a number, not a string -->
+          <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly transfer limit: 100% used">
+            <div class="progress-fill progress-fill-full"></div>
+          </div>
+          <div class="limit-warning">⚠ Limit reached this month</div>
+        </div>
+        <div class="limit-row">
+          <div class="limit-labels">
+            <span>Single Transfer</span>
+            <span>$500 max</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kyc-levels">
+        <div class="kyc-level-card current-level">
+          <div class="level-header">
+            <h3 class="level-title">Level 1 — Basic</h3>
+            <span class="badge badge-success">Current</span>
+          </div>
+          <ul class="level-features">
+            <li>✓ Phone + ID verified</li>
+            <li>✓ $500 per transfer</li>
+            <li>✓ $1,000/month</li>
+          </ul>
+        </div>
+        
+        <div class="kyc-level-card recommended-level">
+          <div class="recommended-badge">Recommended</div>
+          <h3 class="level-title">Level 2 — Full KYC</h3>
+          <p class="level-sub">Additional documents required</p>
+          <ul class="level-features">
+            <li>✓ All Level 1 benefits</li>
+            <li class="highlight">✓ $2,000 per transfer</li>
+            <li class="highlight">✓ $5,000/month</li>
+            <li class="highlight">✓ Priority support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="required-docs">
+        <h3 class="docs-title">What You'll Need</h3>
+        <div class="docs-list" role="list" aria-label="Required documents">
+          <div class="doc-item" role="listitem">
+            <div class="doc-icon" aria-hidden="true">🪪</div>
+            <div class="doc-info">
+              <div class="doc-name">SA ID / Passport</div>
+              <div class="doc-desc">Clear photo of both sides</div>
+            </div>
+            <span class="badge badge-success">Done</span>
+          </div>
+          
+          <div class="doc-item" role="listitem">
+            <div class="doc-icon" aria-hidden="true">🏠</div>
+            <div class="doc-info">
+              <div class="doc-name">Proof of Address</div>
+              <div class="doc-desc">Utility bill (last 3 months)</div>
+            </div>
+            <span class="badge badge-gray">Required</span>
+          </div>
+          
+          <div class="doc-item" role="listitem">
+            <div class="doc-icon" aria-hidden="true">🤳</div>
+            <div class="doc-info">
+              <div class="doc-name">Selfie Verification</div>
+              <div class="doc-desc">Live photo matching your ID</div>
+            </div>
+            <span class="badge badge-gray">Required</span>
+          </div>
+        </div>
+        
+        <button class="btn btn-gold" onclick="startKYC()" aria-label="Start verification process">Start Verification →</button>
+        <p class="kyc-note">Verification takes 1–2 business days. Powered by Home Affairs integration.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ======================================================= -->
+
+  <!-- Transaction Detail Modal -->
+  <!-- FIX: Added aria-labelledby pointing to h2 inside, which is required for role="dialog" -->
+  <div class="modal-overlay" id="modal-tx-detail" onclick="closeOutside(event,'modal-tx-detail')" role="dialog" aria-modal="true" aria-labelledby="modal-tx-detail-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      
+      <div class="modal-content">
+        <div class="tx-detail-icon" aria-hidden="true">✓</div>
+        <h2 class="tx-detail-amount" id="modal-tx-detail-title">$250.00</h2>
+        <p class="tx-detail-status">FNB Transfer · Completed</p>
+        
+        <div class="tx-detail-grid">
+          <div class="detail-row">
+            <span class="detail-label">Date &amp; Time</span>
+            <span class="detail-value">24 Feb 2025, 09:14 AM</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Reference</span>
+            <span class="detail-value ref">APB-2402-8F3C</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Rate</span>
+            <span class="detail-value">1 USD = 18.42 ZAR</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Service Fee</span>
+            <span class="detail-value fee-negative">-$3.75</span>
+          </div>
+          <div class="detail-row highlight">
+            <span class="detail-label">ZAR Received</span>
+            <span class="detail-value fee-positive">R4,531.38</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Destination</span>
+            <span class="detail-value">FNB ••••7823</span>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" onclick="downloadReceipt();closeModal('modal-tx-detail')" aria-label="Download receipt">📥 Receipt</button>
+          <button class="btn btn-primary btn-sm" onclick="closeModal('modal-tx-detail')" aria-label="Close transaction details">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Account Modal -->
+  <!-- FIX: Added aria-labelledby pointing to h2 inside -->
+  <div class="modal-overlay" id="modal-add-account" onclick="closeOutside(event,'modal-add-account')" role="dialog" aria-modal="true" aria-labelledby="modal-add-account-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      
+      <div class="modal-content">
+        <h2 class="modal-title" id="modal-add-account-title">Add Bank Account</h2>
+        
+        <!-- FIX: Added .modal-section wrapper; CSS now has a rule for it -->
+        <div class="modal-section">
+          <!-- FIX: id added to label so aria-labelledby on listbox can reference it -->
+          <label class="modal-label" id="bank-select-label">Select Bank</label>
+          <!-- FIX: role="listbox" with aria-labelledby is correct;
+               child buttons use role="option" with aria-selected -->
+          <div class="bank-grid" role="listbox" aria-labelledby="bank-select-label">
+            <button class="bank-option" onclick="selectBank(this, 'FNB')" role="option" aria-selected="false" aria-label="First National Bank">🏦 FNB</button>
+            <button class="bank-option" onclick="selectBank(this, 'Standard Bank')" role="option" aria-selected="false" aria-label="Standard Bank">🏛 Standard Bank</button>
+            <button class="bank-option" onclick="selectBank(this, 'Absa')" role="option" aria-selected="false" aria-label="Absa">💼 Absa</button>
+            <button class="bank-option" onclick="selectBank(this, 'Capitec')" role="option" aria-selected="false" aria-label="Capitec">💚 Capitec</button>
+            <button class="bank-option" onclick="selectBank(this, 'Nedbank')" role="option" aria-selected="false" aria-label="Nedbank">🟢 Nedbank</button>
+            <button class="bank-option" onclick="selectBank(this, 'TymeBank')" role="option" aria-selected="false" aria-label="TymeBank">🏦 TymeBank</button>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="account-number">Account Number</label>
+          <input class="form-input" type="text" id="account-number" placeholder="e.g. 62012345678" aria-required="true" inputmode="numeric">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="account-type">Account Type</label>
+          <select class="form-input" id="account-type" aria-required="true">
+            <option value="cheque">Cheque Account</option>
+            <option value="savings">Savings Account</option>
+            <option value="transmission">Transmission Account</option>
+          </select>
+        </div>
+        
+        <div class="verification-note" role="note">
+          🔒 Verified instantly via Stitch API — we'll make a R0.01 test deposit
+        </div>
+        
+        <button class="btn btn-primary" onclick="linkAccount()" aria-label="Link bank account">Link Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <!-- FIX: Added aria-labelledby pointing to the h2 inside -->
+  <div class="modal-overlay" id="modal-pin" onclick="closeOutside(event,'modal-pin')" role="dialog" aria-modal="true" aria-labelledby="modal-pin-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      
+      <div class="modal-content pin-modal">
+        <div class="pin-icon" aria-hidden="true">🔐</div>
+        <h2 class="pin-title" id="modal-pin-title">Confirm Transfer</h2>
+        <p class="pin-sub">Enter your 6-digit PIN to authorize</p>
+        
+        <!-- FIX: Changed to aria-live so pin entry count is announced dynamically -->
+        <div class="pin-dots" id="pin-dots" aria-live="polite" aria-label="PIN entry: 0 of 6 digits entered">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="pin-dot" aria-hidden="true"></span>
+        </div>
+        
+        <div class="pin-keypad" role="group" aria-label="PIN keypad">
+          <button class="pin-key" onclick="enterPinDigit('1')" aria-label="1">1</button>
+          <button class="pin-key" onclick="enterPinDigit('2')" aria-label="2">2</button>
+          <button class="pin-key" onclick="enterPinDigit('3')" aria-label="3">3</button>
+          <button class="pin-key" onclick="enterPinDigit('4')" aria-label="4">4</button>
+          <button class="pin-key" onclick="enterPinDigit('5')" aria-label="5">5</button>
+          <button class="pin-key" onclick="enterPinDigit('6')" aria-label="6">6</button>
+          <button class="pin-key" onclick="enterPinDigit('7')" aria-label="7">7</button>
+          <button class="pin-key" onclick="enterPinDigit('8')" aria-label="8">8</button>
+          <button class="pin-key" onclick="enterPinDigit('9')" aria-label="9">9</button>
+          <div aria-hidden="true"></div>
+          <button class="pin-key" onclick="enterPinDigit('0')" aria-label="0">0</button>
+          <button class="pin-key delete" onclick="deletePinDigit()" aria-label="Delete last digit">⌫</button>
+        </div>
+        
+        <b
+        <button class="btn btn-primary" onclick="confirmTransfer()" aria-label="Authorize transfer">Authorize →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank Info Modal -->
+  <div class="modal-overlay" id="modal-bank-info" onclick="closeOutside(event,'modal-bank-info')" role="dialog" aria-modal="true" aria-labelledby="bank-info-title" aria-hidden="true">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-content" id="bank-info-content">
+        <h2 id="bank-info-title" class="visually-hidden">Bank Information</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Modal -->
+  <div class="modal-overlay" id="modal-faq" onclick="closeOutside(event,'modal-faq')" role="dialog" aria-modal="true" aria-labelledby="modal-faq-title" aria-hidden="true">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-content">
+        <h2 class="modal-title" id="modal-faq-title">❓ FAQ &amp; Help Center</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">How long does a transfer take?</summary>
+            <div class="faq-answer">Most transfers complete in <strong>30 minutes to 2 hours</strong>. FNB and Capitec via PayShap can be as fast as 30 minutes. EFT to other banks takes 1–3 hours. Weekend transfers may arrive the next business day.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">What are the fees?</summary>
+            <div class="faq-answer">We charge a <strong>1.5% service fee</strong> plus a flat <strong>$0.25 PayPal withdrawal fee</strong>. No hidden charges — you see everything before you confirm.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">What is the exchange rate?</summary>
+            <div class="faq-answer">We use <strong>live market rates</strong> updated every 2 minutes. Your rate is locked for 15 minutes once you start a transfer, so you always know exactly what you'll receive.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do I upgrade my transfer limit?</summary>
+            <div class="faq-answer">Go to <strong>Profile → Upgrade KYC Level</strong>. Level 2 (Full KYC) requires proof of address and a selfie verification. This increases your limit to $2,000 per transfer and $5,000/month.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Is my money safe?</summary>
+            <div class="faq-answer">Yes. We use <strong>AES-256 encryption</strong>, are PCI DSS Level 1 certified, SARB licensed and FICA compliant. Funds are held in segregated accounts and insured.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">What if my transfer fails?</summary>
+            <div class="faq-answer">Failed transfers are <strong>automatically refunded</strong> to your PayPal within 2–4 hours. You'll receive an SMS notification. Contact support if a refund hasn't arrived within 24 hours.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Can I send to any SA bank?</summary>
+            <div class="faq-answer">We support <strong>all 8 major SA banks</strong>: FNB, Standard Bank, Absa, Nedbank, Capitec, Investec, Discovery Bank, and TymeBank.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do I get my verification code?</summary>
+            <div class="faq-answer">Codes are sent via <strong>SMS to your phone</strong>. If you added an email during registration, it's also sent to your inbox. The demo code is <strong>123456</strong>.</div>
+          </details>
+        </div>
+        <button class="btn btn-primary faq-chat-btn" onclick="closeModal('modal-faq'); openChat()">Still have questions? Chat with us 💬</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <div id="chatbot-window" class="chatbot-window" aria-label="Afri-Bot support chat" role="complementary">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">🤖</div>
+        <div>
+          <div class="chatbot-name">Afri-Bot</div>
+          <div class="chatbot-status"><span class="chatbot-online-dot"></span> Online now</div>
+        </div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Chat messages"></div>
+    <div class="chat-quick-replies">
+      <button class="chat-quick-btn" onclick="quickReply('What are the fees?')">💰 Fees</button>
+      <button class="chat-quick-btn" onclick="quickReply('How long do transfers take?')">⚡ Times</button>
+      <button class="chat-quick-btn" onclick="quickReply('What banks are supported?')">🏦 Banks</button>
+      <button class="chat-quick-btn" onclick="quickReply('Is my money safe?')">🛡️ Security</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Ask me anything..." aria-label="Type your message" onkeydown="handleChatKeydown(event)">
+      <button class="chat-send-btn" onclick="sendChatMessage()" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <button id="chatbot-fab" class="chatbot-fab" onclick="toggleChat()" aria-label="Open support chat" aria-expanded="false">
+    <span class="chatbot-fab-icon">💬</span>
+    <span class="chatbot-fab-label">Help</span>
+  </button>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
